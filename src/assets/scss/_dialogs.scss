@@ -1,0 +1,172 @@
+.player-dialog {
+  width: min(960px, calc(100vw - 40px), calc((100dvh - 190px) * 16 / 9));
+  max-width: none;
+  max-height: calc(100dvh - 60px);
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  animation: player-open 180ms ease-out both;
+}
+
+.player-dialog::backdrop {
+  background: #000b;
+  animation: viewer-fade 180ms ease-out both;
+}
+
+.player-dialog.closing {
+  animation: player-close 140ms ease-in both;
+}
+
+.player-dialog.closing::backdrop {
+  animation: viewer-fade 140ms ease-in reverse both;
+}
+
+@keyframes player-open {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes player-close {
+  to {
+    opacity: 0;
+    transform: translateY(5px) scale(0.98);
+  }
+}
+
+@keyframes viewer-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-dialog,
+  .player-dialog::backdrop,
+  .player-dialog.closing,
+  .player-dialog.closing::backdrop {
+    animation-duration: 1ms;
+  }
+}
+
+.player-close {
+  position: absolute;
+  top: -35px;
+  right: -5px;
+  color: #fff;
+}
+
+.player-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.player-video iframe,
+.videojs-host {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+.player-video iframe {
+  opacity: 0;
+}
+
+.player-video iframe.frame-loaded {
+  opacity: 1;
+}
+
+.player-video .video-js {
+  width: 100%;
+  height: 100%;
+}
+
+.player-loading {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.player-details {
+  padding: 9px 12px;
+  border-radius: 0 0 5px 5px;
+  background: var(--surface);
+}
+
+.player-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.player-caption h2 {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1px;
+}
+
+.player-details p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.player-details .player-message {
+  color: var(--accent);
+}
+
+.player-navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.player-navigation > button:last-child {
+  margin-left: auto;
+}
+
+@media (width <= 500px) {
+  .player-caption {
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .player-details {
+    padding: 8px 10px;
+  }
+
+  .player-actions .icon-button {
+    width: 28px;
+    min-height: 28px;
+  }
+}

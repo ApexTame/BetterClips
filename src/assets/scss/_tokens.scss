@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --background: #141417;
+  --surface: #1d1d22;
+  --surface-hover: #2b2b33;
+  --border: #373740;
+  --text: #eeeef1;
+  --muted: #a2a2ad;
+  --accent: #a970ff;
+  --control-radius: 8px;
+  --panel-radius: 10px;
+  --twitch: #9146ff;
+  --kick: #53fc18;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: #f7f7f9;
+  --surface: #fff;
+  --surface-hover: #eeedf1;
+  --border: #d8d7df;
+  --text: #24242a;
+  --muted: #625f6c;
+  --accent: #7542b2;
+}

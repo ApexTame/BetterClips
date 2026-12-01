@@ -1,0 +1,35 @@
+.menu {
+  position: relative;
+  user-select: none;
+}
+
+.menu input {
+  user-select: text;
+}
+
+.menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu[open] > summary {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.menu-items {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  z-index: 6;
+  min-width: 190px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+  box-shadow: 0 7px 20px #0003;
+}

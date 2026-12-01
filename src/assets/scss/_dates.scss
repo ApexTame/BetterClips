@@ -1,0 +1,195 @@
+.date-popover {
+  position: fixed;
+  inset: auto;
+  width: 444px;
+  min-height: min(332px, calc(100dvh - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 8px 28px #0006;
+}
+
+.date-popover:popover-open {
+  display: flex;
+}
+
+.date-popover::backdrop {
+  background: transparent;
+}
+
+.date-popover,
+.date-presets {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.date-popover:hover,
+.date-popover:focus-within,
+.date-presets:hover,
+.date-presets:focus-within {
+  scrollbar-color: var(--border) transparent;
+}
+
+.date-trigger:focus-visible,
+.date-popover :focus-visible {
+  outline-color: var(--muted);
+}
+
+.date-presets {
+  display: flex;
+  flex: 0 0 130px;
+  flex-direction: column;
+  gap: 5px;
+  height: 330px;
+  max-height: calc(100dvh - 26px);
+  padding: 10px;
+  overflow-y: auto;
+  background: var(--background);
+}
+
+.date-presets button {
+  flex-shrink: 0;
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.date-presets button:hover,
+.date-presets button[aria-pressed='true'] {
+  background: var(--surface-hover);
+}
+
+.date-calendar {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 9px 10px;
+}
+
+.date-hint {
+  min-height: 16px;
+  margin-top: 6px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+}
+
+.date-popover .rdp-root {
+  --rdp-accent-color: var(--text);
+  --rdp-accent-background-color: var(--surface-hover);
+  --rdp-day-height: 37px;
+  --rdp-day-width: 42px;
+  --rdp-selected-border: 0;
+  /* stylelint-disable custom-property-pattern -- Public DayPicker variable names. */
+  --rdp-day_button-height: 35px;
+  --rdp-day_button-width: 40px;
+  --rdp-day_button-border-radius: 3px;
+  --rdp-nav_button-width: 24px;
+  --rdp-range_start-date-background-color: var(--surface-hover);
+  --rdp-range_end-date-background-color: var(--surface-hover);
+  --rdp-range_start-color: var(--text);
+  --rdp-range_end-color: var(--text);
+  --rdp-range_middle-background-color: var(--surface-hover);
+  /* stylelint-enable custom-property-pattern */
+  --rdp-nav-height: 40px;
+  --rdp-dropdown-gap: 6px;
+  width: fit-content;
+  margin-inline: auto;
+  font-size: 13px;
+}
+
+.date-popover .rdp-selected {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.date-popover .rdp-month_caption {
+  align-items: center;
+  font-size: 13px;
+}
+
+.date-popover .rdp-dropdown {
+  position: static;
+  background: transparent;
+  color: var(--muted);
+  font:
+    13px/1.5 Arial,
+    sans-serif;
+  opacity: 1;
+  appearance: auto;
+}
+
+.date-popover .rdp-months_dropdown {
+  width: 104px;
+}
+
+.date-popover .rdp-years_dropdown {
+  width: 64px;
+}
+
+.date-popover .rdp-dropdown option {
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.date-popover .rdp-dropdown option:checked {
+  background: var(--surface-hover);
+}
+
+.date-popover .rdp-dropdown_root > .rdp-caption_label {
+  display: none;
+}
+
+.date-popover .rdp-chevron {
+  width: 14px;
+  fill: var(--muted);
+}
+
+.date-popover .rdp-day_button:hover {
+  background: var(--surface-hover);
+}
+
+@media (width <= 480px) {
+  .date-presets {
+    flex-basis: clamp(92px, 26vw, 109px);
+    padding: 8px 4px;
+  }
+
+  .date-calendar {
+    padding: 10px 6px;
+  }
+
+  .date-popover .rdp-root {
+    --rdp-day-width: clamp(26px, 8vw, 32px);
+    /* stylelint-disable custom-property-pattern -- Public DayPicker variable names. */
+    --rdp-day_button-width: calc(var(--rdp-day-width) - 2px);
+    /* stylelint-enable custom-property-pattern */
+  }
+}
+
+@media (width <= 380px) {
+  .date-popover .rdp-root {
+    --rdp-dropdown-gap: 2px;
+    /* stylelint-disable custom-property-pattern -- Public DayPicker variable name. */
+    --rdp-nav_button-width: 18px;
+    /* stylelint-enable custom-property-pattern */
+  }
+
+  .date-popover .rdp-months_dropdown {
+    width: 90px;
+  }
+
+  .date-popover .rdp-years_dropdown {
+    width: 52px;
+  }
+}

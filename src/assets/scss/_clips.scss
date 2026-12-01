@@ -1,0 +1,217 @@
+.clip-feed {
+  --clip-columns: 4;
+  position: relative;
+  overflow-anchor: none;
+}
+
+.clip-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--clip-columns), minmax(0, 1fr));
+  gap: 22px 16px;
+  width: 100%;
+  padding-bottom: 22px;
+}
+
+.clip-row:focus-within {
+  z-index: 1;
+}
+
+.clip-card {
+  position: relative;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.clip-card:hover,
+.clip-card:focus-within {
+  border-color: var(--surface-hover);
+  background: var(--surface-hover);
+}
+
+.clip-body {
+  height: 112px;
+  padding: 7px 9px 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip-card {
+    transition: none;
+  }
+}
+
+.clip-thumbnail {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--panel-radius) - 1px) calc(var(--panel-radius) - 1px) 0 0;
+  background: var(--surface);
+  text-align: left;
+}
+
+.clip-thumbnail > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clip-thumbnail > .platform {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.clip-duration {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: #171717df;
+  color: #fff;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0004;
+  opacity: 0;
+}
+
+.clip-thumbnail:hover .play-overlay,
+.clip-thumbnail:focus-visible .play-overlay {
+  opacity: 1;
+}
+
+.play-overlay svg {
+  color: #fff;
+}
+
+.clip-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.clip-stats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.clip-heading {
+  display: flex;
+  align-items: start;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.clip-title {
+  display: -webkit-box;
+  overflow: hidden;
+  width: 100%;
+  color: var(--accent);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.clip-title:hover,
+.channel-name:hover {
+  text-decoration: underline;
+}
+
+.clip-heading .icon-button {
+  width: 23px;
+  min-height: 23px;
+  padding: 2px;
+  color: var(--muted);
+}
+
+.clip-meta,
+.clip-creator {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.clip-meta {
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+.clip-creator {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.clip-card .menu-items {
+  top: 26px;
+}
+
+.list-view {
+  --clip-columns: 1;
+}
+
+.list-view .clip-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  column-gap: 16px;
+}
+
+.list-view .clip-thumbnail {
+  border-radius: calc(var(--panel-radius) - 1px) 0 0 calc(var(--panel-radius) - 1px);
+}
+
+@media (width >= 1500px) {
+  .clip-feed:not(.list-view) {
+    --clip-columns: 5;
+  }
+}
+
+@media (width <= 1000px) {
+  .clip-feed:not(.list-view) {
+    --clip-columns: 3;
+  }
+}
+
+@media (width <= 750px) {
+  .clip-feed:not(.list-view) {
+    --clip-columns: 2;
+  }
+}
+
+@media (width <= 480px) {
+  .clip-feed:not(.list-view) {
+    --clip-columns: 1;
+  }
+
+  .list-view .clip-card {
+    grid-template-columns: 115px 1fr;
+    column-gap: 10px;
+  }
+
+  .list-view .clip-stats {
+    font-size: 9px;
+  }
+}

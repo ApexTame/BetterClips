@@ -1,0 +1,47 @@
+.feed-progress {
+  height: 43px;
+}
+
+.feed-progress .search-progress {
+  margin: 0;
+}
+
+.search-progress {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.search-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.search-progress-track {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--surface-hover);
+}
+
+.search-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 220ms ease-out;
+}
+
+.search-results .search-progress {
+  margin: 4px 8px 10px;
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-progress-fill {
+    transition: none;
+  }
+}

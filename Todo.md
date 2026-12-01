@@ -1,0 +1,12 @@
+- [x] stop it from shifting when you scroll down to load more clips.
+- [x] Stop the page from shaking/shifting when switching to both/twitch/kick it should be a smooth animation load in.
+- [x] Remove Following, tab Ui and make it random clips not just all xqc clips for the explore section.
+- [x] for the Video.js player, apply the same smooth transition when the user is not hoving the video so it gose down.
+- [x] Remove Auth/Login with Twitch, no need for it since it can work without needing authentication.
+- [x] for the Channel Search make it Twitch on top(first) than kick.
+- [x] The progress indercator should only work for clips state, not filter options.
+- [x] When sorting by newest first, ensure that the clips are displaying recent created clips first like how it should work.
+- [x] Make the Different Kick username Save, so that it persists across sessions.
+- [x] Add the smooth animation to any menu that would/should appear or disappear/should have it.
+- [x] copy link adds extra id for example normal kick clip: https://kick.com/arniev/clips/clip_01M6XTDMTY7PZ5K7Y47ARETNHM from our site: https://kick.com/silent/clips/clip_01K3HZAPDT63C0ZK6ZB3VN0ZGX?clip=clip_01K3HZAPDT63C0ZK6ZB3VN0ZGX
+- [ ] Improved performance and any of the things that could be improved.

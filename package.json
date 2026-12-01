@@ -1,0 +1,70 @@
+{
+  "name": "betterclips",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "npm run typecheck && npm run lint && npm run format:check",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && npm run lint:styles",
+    "lint:fix": "eslint . --fix && stylelint \"src/**/*.scss\" --fix",
+    "lint:styles": "stylelint \"src/**/*.scss\"",
+    "format": "eslint . --fix && prettier --write .",
+    "format:check": "prettier --check .",
+    "hooks": "simple-git-hooks"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@tanstack/react-virtual": "^3.14.26",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.69.0",
+    "m3u8-parser": "^7.2.1",
+    "mux.js": "^6.3.0",
+    "react": "^19.3.1",
+    "react-day-picker": "^10.0.2",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.36.0",
+    "video.js": "^8.24.2"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "@eslint-react/eslint-plugin": "^5.28.8",
+    "@types/m3u8-parser": "^7.2.6",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "lint-staged": "^17.6.0",
+    "prettier": "^3.9.10",
+    "sass": "^1.108.0",
+    "simple-git-hooks": "^2.14.0",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard-scss": "^17.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.6"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx}": [
+      "eslint --fix"
+    ],
+    "*.scss": [
+      "stylelint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,html}": [
+      "prettier --write"
+    ]
+  }
+}
