@@ -1,6 +1,6 @@
 import type { ClipPage } from '~/types'
 import type { TwitchClipPage } from '~/types/twitch'
-import { getRecentClips } from './getRecentClips.server.ts'
+import { getRecentClips } from './getRecentClips.server.js'
 
 interface Env {
   TWITCH_CLIENT_ID: string
