@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/twitch/clips.ts": {
+      "supportsCancellation": true
+    }
+  }
+}

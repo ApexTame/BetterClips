@@ -92,12 +92,12 @@ export function useClipFeed(page: BrowsePage, filters: ClipFilters) {
     kickName,
     newest,
   ])
-  const feed = useClips(queries)
-  const { loading, hasMore, load } = feed
-  const clips = useDeferredValue(feed.clips)
   const query = useDeferredValue(filters.query)
   const endRef = useRef<HTMLDivElement>(null)
   const searching = Boolean(query.trim() || category)
+  const feed = useClips(queries, Boolean(searching && (page.channel || page.game)))
+  const { loading, hasMore, load } = feed
+  const clips = useDeferredValue(feed.clips)
   const results = useMemo(() => filterClips(clips, query, range, category, sort, field, page.seed), [
     clips,
     query,

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 
-export default function SearchProgress({ active, label, progress }: {
+export default function SearchProgress({ active, label, progress, complete = true }: {
   active: boolean
   label: string
   progress?: number
+  complete?: boolean
 }) {
   const [value, setValue] = useState(0)
   const [visible, setVisible] = useState(active)
@@ -32,13 +33,17 @@ export default function SearchProgress({ active, label, progress }: {
         clearInterval(timer)
       }
     }
-    const complete = setTimeout(setValue, 40, 100)
+    if (!complete) {
+      const hide = setTimeout(setVisible, 0, false)
+      return () => clearTimeout(hide)
+    }
+    const completeTimer = setTimeout(setValue, 40, 100)
     const hide = setTimeout(setVisible, 700, false)
     return () => {
-      clearTimeout(complete)
+      clearTimeout(completeTimer)
       clearTimeout(hide)
     }
-  }, [active, progress])
+  }, [active, progress, complete])
 
   if (!visible)
     return null

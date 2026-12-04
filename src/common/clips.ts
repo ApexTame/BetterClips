@@ -79,12 +79,15 @@ export function filterClips(
     .filter((clip) => {
       const date = Date.parse(clip.date)
       const creator = clip.creator || 'Unknown'
+      const creatorText = clip.creatorLogin && clip.creatorLogin.toLowerCase() !== creator.toLowerCase()
+        ? `${creator} ${clip.creatorLogin}`
+        : creator
       const text
         = field === 'creator'
-          ? creator
+          ? creatorText
           : field === 'title'
             ? clip.title
-            : `${clip.title} ${creator} ${clip.channel}`
+            : `${clip.title} ${creatorText} ${clip.channel}`
       return (
         date >= start
         && date <= end

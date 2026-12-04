@@ -77,11 +77,18 @@ export default function ClipBrowser({ page, filters, onFilterChange, onNavigate,
               <div className="feed-progress">
                 <SearchProgress
                   key={feed.requestKey}
-                  active={loading}
+                  active={loading || (feed.searching && hasMore)}
+                  complete={!hasMore}
                   progress={feed.progress}
-                  label={platforms
-                    ? `Loading ${platforms} clips`
-                    : feed.searching ? 'Searching clips' : 'Loading clips'}
+                  label={feed.deepScanning
+                    ? feed.scanDate
+                      ? `Scanning Twitch history (${feed.scanDate})`
+                      : 'Scanning Twitch history'
+                    : platforms
+                      ? feed.scanDate && platforms === 'Twitch'
+                        ? `Loading Twitch clips (${feed.scanDate})`
+                        : `Loading ${platforms} clips`
+                      : feed.searching ? 'Searching clips' : 'Loading clips'}
                 />
               </div>
               <div className="clip-results" aria-busy={feed.refreshing} inert={feed.refreshing}>
