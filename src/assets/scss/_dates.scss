@@ -70,7 +70,7 @@
     color 140ms ease;
 }
 
-.date-presets button:hover {
+.date-presets button:hover:not([aria-pressed='true']) {
   border-color: var(--border-hover);
   background: var(--surface-hover);
 }
@@ -168,8 +168,8 @@
   fill: var(--muted);
 }
 
-.date-popover .rdp-day_button:hover {
-  background: var(--surface-hover);
+.date-popover .rdp-day:not(.rdp-range_start, .rdp-range_end) .rdp-day_button:hover:not(:disabled) {
+  background: var(--accent-soft);
 }
 
 @media (width <= 480px) {
