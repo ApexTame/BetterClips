@@ -8,11 +8,20 @@ html {
 
 body {
   margin: 0;
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(56rem 28rem at 14% -8%, var(--glow-primary), transparent),
+    radial-gradient(48rem 24rem at 106% 6%, var(--glow-secondary), transparent);
+  background-repeat: no-repeat;
   color: var(--text);
   font:
     14px/1.5 'DM Sans Variable',
     sans-serif;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
 }
 
 button,
@@ -50,10 +59,19 @@ select {
   border-radius: var(--control-radius);
   background: var(--surface);
   color: var(--text);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+input:hover,
+select:hover {
+  border-color: var(--border-hover);
 }
 
 input::placeholder {
-  color: var(--muted);
+  color: var(--subtle);
 }
 
 :focus-visible {

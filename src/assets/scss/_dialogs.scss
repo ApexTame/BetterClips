@@ -12,7 +12,8 @@
 }
 
 .player-dialog::backdrop {
-  background: #000b;
+  background: rgb(6 7 12 / 80%);
+  backdrop-filter: blur(4px);
   animation: viewer-fade 180ms ease-out both;
 }
 
@@ -106,8 +107,9 @@
 
 .player-details {
   padding: 9px 12px;
+  border: 1px solid var(--border);
   border-radius: 0 0 5px 5px;
-  background: var(--surface);
+  background: var(--surface-elevated);
 }
 
 .player-caption {

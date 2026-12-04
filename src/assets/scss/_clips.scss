@@ -22,7 +22,7 @@
 .clip-card {
   position: relative;
   min-width: 0;
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
   border-radius: var(--panel-radius);
   background: var(--surface);
   transition:
@@ -32,8 +32,8 @@
 
 .clip-card:hover,
 .clip-card:focus-within {
-  border-color: var(--surface-hover);
-  background: var(--surface-hover);
+  border-color: var(--border-hover);
+  background: var(--surface-elevated);
 }
 
 .clip-body {
@@ -54,7 +54,7 @@
   overflow: hidden;
   aspect-ratio: 16 / 9;
   border-radius: calc(var(--panel-radius) - 1px) calc(var(--panel-radius) - 1px) 0 0;
-  background: var(--surface);
+  background: var(--background);
   text-align: left;
 }
 
@@ -75,10 +75,11 @@
   position: absolute;
   top: 6px;
   left: 6px;
-  padding: 1px 4px;
-  border-radius: 2px;
-  background: #171717df;
-  color: #fff;
+  padding: 1px 5px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 4px;
+  background: rgb(11 12 16 / 84%);
+  color: #f3f4f8;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
@@ -88,8 +89,9 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: #0004;
+  background: rgb(11 12 16 / 45%);
   opacity: 0;
+  transition: opacity 150ms ease;
 }
 
 .clip-thumbnail:hover .play-overlay,
@@ -126,13 +128,19 @@
   display: -webkit-box;
   overflow: hidden;
   width: 100%;
-  color: var(--accent);
+  color: var(--text);
   text-align: left;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.45;
+  transition: color 140ms ease;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+}
+
+.clip-card:hover .clip-title,
+.clip-title:hover {
+  color: var(--accent);
 }
 
 .clip-title:hover,
@@ -162,7 +170,7 @@
 
 .clip-creator {
   margin-top: 2px;
-  color: var(--muted);
+  color: var(--subtle);
 }
 
 .clip-card .menu-items {

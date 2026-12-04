@@ -10,9 +10,9 @@
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: var(--panel-radius);
-  background: var(--surface);
+  background: var(--surface-elevated);
   color: var(--text);
-  box-shadow: 0 8px 28px #0006;
+  box-shadow: var(--shadow-popover);
 }
 
 .date-popover:popover-open {
@@ -50,23 +50,35 @@
   max-height: calc(100dvh - 26px);
   padding: 10px;
   overflow-y: auto;
+  border-right: 1px solid var(--border);
   background: var(--background);
 }
 
 .date-presets button {
   flex-shrink: 0;
   padding: 3px 6px;
-  border-radius: 3px;
+  border: 1px solid transparent;
+  border-radius: 5px;
   background: var(--surface);
   color: var(--text);
   text-align: center;
   font-size: 12px;
   white-space: nowrap;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
 }
 
-.date-presets button:hover,
-.date-presets button[aria-pressed='true'] {
+.date-presets button:hover {
+  border-color: var(--border-hover);
   background: var(--surface-hover);
+}
+
+.date-presets button[aria-pressed='true'] {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
 }
 
 .date-calendar {
@@ -84,21 +96,22 @@
 }
 
 .date-popover .rdp-root {
-  --rdp-accent-color: var(--text);
-  --rdp-accent-background-color: var(--surface-hover);
+  --rdp-accent-color: var(--accent);
+  --rdp-accent-background-color: var(--accent-soft);
   --rdp-day-height: 37px;
   --rdp-day-width: 42px;
   --rdp-selected-border: 0;
   /* stylelint-disable custom-property-pattern -- Public DayPicker variable names. */
   --rdp-day_button-height: 35px;
   --rdp-day_button-width: 40px;
-  --rdp-day_button-border-radius: 3px;
+  --rdp-day_button-border-radius: 5px;
   --rdp-nav_button-width: 24px;
-  --rdp-range_start-date-background-color: var(--surface-hover);
-  --rdp-range_end-date-background-color: var(--surface-hover);
-  --rdp-range_start-color: var(--text);
-  --rdp-range_end-color: var(--text);
-  --rdp-range_middle-background-color: var(--surface-hover);
+  --rdp-range_start-date-background-color: var(--accent-strong);
+  --rdp-range_end-date-background-color: var(--accent-strong);
+  --rdp-range_start-color: #fff;
+  --rdp-range_end-color: #fff;
+  --rdp-range_middle-background-color: var(--accent-soft);
+  --rdp-range_middle-color: var(--text);
   /* stylelint-enable custom-property-pattern */
   --rdp-nav-height: 40px;
   --rdp-dropdown-gap: 6px;

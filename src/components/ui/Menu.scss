@@ -17,6 +17,7 @@
 }
 
 .menu[open] > summary {
+  border-color: var(--border-hover);
   background: var(--surface-hover);
   color: var(--text);
 }
@@ -30,6 +31,6 @@
   padding: 5px;
   border: 1px solid var(--border);
   border-radius: var(--panel-radius);
-  background: var(--surface);
-  box-shadow: 0 7px 20px #0003;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-popover);
 }

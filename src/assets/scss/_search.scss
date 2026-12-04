@@ -31,11 +31,20 @@
   border-radius: var(--control-radius);
   background: var(--surface);
   color: var(--muted);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.channel-search form:hover,
+.clip-search:hover {
+  border-color: var(--border-hover);
 }
 
 .channel-search form:focus-within,
 .clip-search:focus-within {
-  border-color: var(--accent);
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .channel-search input,
@@ -63,8 +72,8 @@
   padding: 7px;
   border: 1px solid var(--border);
   border-radius: var(--panel-radius);
-  background: var(--surface);
-  box-shadow: 0 8px 25px #0003;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-popover);
 }
 
 .search-results img {
@@ -80,7 +89,7 @@
 .search-results .eyebrow {
   display: block;
   padding: 6px 8px;
-  color: var(--muted);
+  color: var(--subtle);
   font-size: 11px;
 }
 
