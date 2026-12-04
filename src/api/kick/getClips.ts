@@ -52,7 +52,7 @@ export async function getClips(
       platform: 'kick',
       title: clip.title,
       channel: clip.channel.username,
-      creator: clip.creator?.username ?? 'Unknown',
+      creator: clip.creator?.username ?? '',
       category: clip.category?.name ?? 'Uncategorized',
       thumbnail: clip.thumbnail_url,
       views: clip.views,

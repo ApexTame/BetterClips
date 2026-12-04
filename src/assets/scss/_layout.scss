@@ -37,7 +37,10 @@
   gap: 10px;
 }
 
-.theme-toggle {
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
   justify-self: end;
 }
 
@@ -297,7 +300,7 @@ main {
     display: none;
   }
 
-  .theme-toggle {
+  .header-actions {
     grid-column: 2;
     grid-row: 1;
   }

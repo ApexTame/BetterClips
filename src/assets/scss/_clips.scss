@@ -37,6 +37,7 @@
 }
 
 .clip-body {
+  min-width: 0;
   height: 112px;
   padding: 7px 9px 9px;
 }
@@ -155,15 +156,11 @@
   color: var(--muted);
 }
 
-.clip-meta,
-.clip-creator {
+.clip-meta {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 11px;
-}
-
-.clip-meta {
   margin-top: 3px;
   color: var(--accent);
 }
@@ -171,6 +168,30 @@
 .clip-creator {
   margin-top: 2px;
   color: var(--subtle);
+  font-size: 11px;
+}
+
+.creator-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.creator-credit-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creator-credit > .icon-button {
+  flex: none;
+  width: 24px;
+  min-height: 24px;
+  padding: 2px;
+  outline-offset: -1px;
 }
 
 .clip-card .menu-items {

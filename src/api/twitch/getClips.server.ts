@@ -72,6 +72,22 @@ async function helix<T>(path: string, params: URLSearchParams, env: Env, signal:
   throw failure(503, 'Twitch access expired. Check the server credentials.')
 }
 
+async function getCreatorLogins(ids: string[], env: Env, signal: AbortSignal) {
+  const batchLimit = 100
+  const batches = await Promise.all(Array.from({
+    length: Math.ceil(ids.length / batchLimit),
+  }, (_, index) => {
+    const batch = ids.slice(index * batchLimit, (index + 1) * batchLimit)
+    return helix<{ data: { id: string, login: string }[] }>(
+      'users',
+      new URLSearchParams(batch.map(id => ['id', id])),
+      env,
+      signal,
+    ).catch(() => ({ data: [] }))
+  }))
+  return new Map(batches.flatMap(({ data }) => data.map(user => [user.id, user.login])))
+}
+
 export async function getClips({ request, env }: { request: Request, env: Env }): Promise<Response> {
   const query = new URL(request.url).searchParams
   const channel = query.get('channel') || ''
@@ -130,17 +146,23 @@ export async function getClips({ request, env }: { request: Request, env: Env })
           return helix<TwitchClipPage>('clips', window, env, request.signal)
         }, Date.parse(from), Math.min(Date.now(), Date.parse(to)), cursor)
       : await helix<TwitchClipPage>('clips', params, env, request.signal)
-    const ids = [
+    const gameIds = [
       ...new Set(result.data.map(clip => clip.game_id)),
     ].filter(Boolean)
-    const games = ids.length
-      ? await helix<{ data: { id: string, name: string }[] }>(
-          'games',
-          new URLSearchParams(ids.map(id => ['id', id])),
-          env,
-          request.signal,
-        ).catch(() => ({ data: [] }))
-      : { data: [] }
+    const creatorIds = [
+      ...new Set(result.data.map(clip => clip.creator_id).filter(Boolean)),
+    ]
+    const [games, creatorLogins] = await Promise.all([
+      gameIds.length
+        ? helix<{ data: { id: string, name: string }[] }>(
+            'games',
+            new URLSearchParams(gameIds.map(id => ['id', id])),
+            env,
+            request.signal,
+          ).catch(() => ({ data: [] }))
+        : { data: [] },
+      getCreatorLogins(creatorIds, env, request.signal),
+    ])
     const page: ClipPage = {
       cursor: result.pagination.cursor || null,
       clips: result.data.map(clip => ({
@@ -149,6 +171,7 @@ export async function getClips({ request, env }: { request: Request, env: Env })
         title: clip.title,
         channel: clip.broadcaster_name,
         creator: clip.creator_name,
+        creatorLogin: creatorLogins.get(clip.creator_id),
         category: games.data.find(game => game.id === clip.game_id)?.name || 'Uncategorized',
         thumbnail: clip.thumbnail_url,
         views: clip.view_count,

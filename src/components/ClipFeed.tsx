@@ -12,6 +12,7 @@ interface Props {
   onDownload: (clip: Clip) => void
   onQueue: (clip: Clip) => void
   onShare: (clip: Clip) => void
+  onCopyCreator: (creator: string) => Promise<boolean>
   onChannel: (clip: Clip) => void
 }
 

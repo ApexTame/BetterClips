@@ -2,6 +2,7 @@ import type { Clip } from '~/types'
 import { Download, Eye, ListPlus, MoreHorizontal, Play, Share2 } from 'lucide-react'
 import { memo } from 'react'
 import { formatDuration, formatViews } from '~/common/clips'
+import ClipCreator from '~/components/ClipCreator'
 import PlatformBadge from '~/components/PlatformBadge'
 import Menu from '~/components/ui/Menu'
 
@@ -12,6 +13,7 @@ interface Props {
   onDownload: (clip: Clip) => void
   onQueue: (clip: Clip) => void
   onShare: (clip: Clip) => void
+  onCopyCreator: (creator: string) => Promise<boolean>
   onChannel: (clip: Clip) => void
 }
 
@@ -22,6 +24,7 @@ const ClipCard = memo(({
   onDownload,
   onQueue,
   onShare,
+  onCopyCreator,
   onChannel,
 }: Props) => {
   return (
@@ -77,7 +80,9 @@ const ClipCard = memo(({
           {' · '}
           {clip.category}
         </div>
-        <p className="clip-creator">{`Clipped by ${clip.creator}`}</p>
+        <p className="clip-creator">
+          <ClipCreator creator={clip.creator} login={clip.creatorLogin} onCopy={onCopyCreator} />
+        </p>
       </div>
     </article>
   )

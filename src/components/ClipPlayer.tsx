@@ -127,7 +127,7 @@ export default function ClipPlayer({
           </div>
         </div>
         <p>{`${clip.channel} · ${clip.category} · ${formatViews(clip.views)} views · ${formatDuration(clip.duration)}`}</p>
-        <p>{`Clipped by ${clip.creator} · ${new Date(clip.date).toLocaleString()}`}</p>
+        <p>{`Clipped by ${clip.creator || 'Unknown'} · ${new Date(clip.date).toLocaleString()}`}</p>
         {(message || status) && (
           <p className="player-message" role="status">
             {message || status}

@@ -11,6 +11,7 @@ interface TwitchApiClip {
   id: string
   title: string
   broadcaster_name: string
+  creator_id: string
   creator_name: string
   game_id: string
   thumbnail_url: string

@@ -47,6 +47,7 @@ export interface Clip {
   title: string
   channel: string
   creator: string
+  creatorLogin?: string
   category: string
   thumbnail: string
   views: number

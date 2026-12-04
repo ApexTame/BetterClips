@@ -21,7 +21,8 @@
   --control-radius: 8px;
   --panel-radius: 10px;
   --twitch: #a970ff;
-  --kick: #53fc18;
+  --kick-brand: #53fc18;
+  --kick: var(--kick-brand);
 }
 
 :root[data-theme='light'] {
@@ -45,5 +46,5 @@
   --glow-secondary: rgb(16 185 129 / 8%);
   --shadow-popover: 0 10px 28px rgb(21 23 34 / 12%);
   --twitch: #7c3aed;
-  --kick: #16a34a;
+  --kick: #15803d;
 }

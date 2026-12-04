@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { BrowsePage, Feed, Navigate } from '~/types'
 import { Clapperboard, Moon, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { siGithub } from 'simple-icons'
 import { readStorage, writeStorage } from '~/common/storage'
 import Button from '~/components/ui/Button'
 
@@ -18,7 +19,6 @@ function ThemeToggle() {
   return (
     <Button
       variant="icon"
-      className="theme-toggle"
       aria-label={light ? 'Use dark theme' : 'Use light theme'}
       onClick={() => {
         setLight(!light)
@@ -52,7 +52,21 @@ export default function SiteHeader({ page, search, onNavigate }: {
           Better Clips
         </a>
         <div className="header-search">{page.feed !== 'search' && search}</div>
-        <ThemeToggle />
+        <div className="header-actions">
+          <a
+            className="icon-button"
+            href="https://github.com/ApexTame/BetterClips"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="View Better Clips on GitHub"
+            title="GitHub"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={siGithub.path} />
+            </svg>
+          </a>
+          <ThemeToggle />
+        </div>
       </header>
       {!page.channel && !page.game && (
         <nav className="feed-nav" aria-label="Browse clips">

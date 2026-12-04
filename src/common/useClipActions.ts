@@ -46,15 +46,29 @@ export function useClipActions(notify: (message: string) => void) {
     }
   }, [notify])
 
-  const share = useCallback(async (clip: Clip) => {
+  const copy = useCallback(async (text: string, success: string, error: string) => {
     try {
-      await navigator.clipboard.writeText(clip.url)
-      notify('Clip link copied.')
+      await navigator.clipboard.writeText(text)
+      notify(success)
+      return true
     }
     catch {
-      notify('Could not copy the link. Open the original clip in the player.')
+      notify(error)
+      return false
     }
   }, [notify])
+
+  const share = useCallback((clip: Clip) => copy(
+    clip.url,
+    'Clip link copied.',
+    'Could not copy the link. Open the original clip in the player.',
+  ), [copy])
+
+  const copyCreator = useCallback((creator: string) => copy(
+    creator,
+    `Copied ${creator}.`,
+    'Could not copy the clip creator.',
+  ), [copy])
 
   return {
     queue,
@@ -66,5 +80,6 @@ export function useClipActions(notify: (message: string) => void) {
     enqueue,
     download,
     share,
+    copyCreator,
   }
 }

@@ -106,6 +106,15 @@ svg {
   color: var(--kick);
 }
 
+.platform.kick > svg {
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+  border-radius: 4px;
+  background: var(--kick-brand);
+  color: #10140e;
+}
+
 .avatar-placeholder {
   padding: 3px;
   color: var(--muted);

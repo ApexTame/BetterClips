@@ -23,7 +23,7 @@ export default function ClipBrowser({ page, filters, onFilterChange, onNavigate,
 }) {
   const feed = useClipFeed(page, filters)
   const { results, loading, hasMore } = feed
-  const { queue, setQueue, playback, setPlayback, downloading, play, enqueue, download, share } = useClipActions(notify)
+  const { queue, setQueue, playback, setPlayback, downloading, play, enqueue, download, share, copyCreator } = useClipActions(notify)
   const current = playback.clips[playback.index]
   const busy = loading || feed.refreshing || feed.pending || (hasMore && (feed.searching || !results.length))
   const platforms = feed.pendingPlatforms.map(platform => platform === 'twitch'
@@ -95,6 +95,7 @@ export default function ClipBrowser({ page, filters, onFilterChange, onNavigate,
                         onPlay={watch}
                         onDownload={download}
                         onShare={share}
+                        onCopyCreator={copyCreator}
                         onChannel={openChannel}
                         onQueue={enqueue}
                       />
